@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Periods four and five are the first even and odd instances. The smaller period three has one generator equal to the square of its sole variable and is automatic in the same convention.",
+      "clause": "period-and-domain",
+      "conclusion": "For each admitted period the target requires the local multiplicity equality, with all subsequent data determined by that period.",
+      "definitions": "Natural division by two gives the floor of half the period. Multivariate polynomials over the complex numbers indexed by the finite set of that size give the stated ring.",
+      "dependencies": "The domain follows Section Two and the two parity specializations of Section Four. The period range comes from Conjecture One and the introduction to Conjecture Three.",
+      "hypotheses": "The source introduces Conjecture Three as a refinement of Conjecture One, whose range is periods greater than three. There is no restriction to a least period.",
+      "nonvacuity": "For every natural period above three there are at least two indexed variables, and the zero assignment always makes the determinant difference vanish.",
+      "quantifiers": "Every integer period greater than three is positive and is represented exactly by the universal natural number quantifier with its strict inequality.",
+      "scope_and_credit": "This covers the final sentence of the original Conjecture Three of Faust, Friedman, O’Malley, Ramos and Sharma in both parities, independently of its nonzero-point clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an even period every site falls in one of the two variable branches. For an odd period the sole middle index falls in neither branch and receives zero.",
+      "clause": "antisymmetric-potential",
+      "conclusion": "The definition yields exactly the vector on page eight for each parity, with reversal sending the whole vector to its negative.",
+      "definitions": "The first branch selects the indexed positive variable. The reverse index branch selects its negative when the reflected site is in the first half. The leftover site in the odd case carries zero.",
+      "dependencies": "Section Four, page eight, explicitly lists the even and odd forms and the reflection relation. Finite indexing uses zero-based indices in Lean.",
+      "hypotheses": "Reflection antisymmetry is imposed by the specialized potential itself. The construction needs neither a genericity hypothesis nor a nonzero potential.",
+      "nonvacuity": "Setting all independent coordinates to zero gives the zero potential in either parity, and arbitrary complex assignments parametrize the entire antisymmetric subspace.",
+      "quantifiers": "The potential is a function on all of the sites in the admitted cycle, and the polynomial variables are independent across the first half of the sites.",
+      "scope_and_credit": "The specialization is the original authors’ chosen reflection condition. No full unspecialized potential or unrelated symmetry condition has been substituted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first even and odd periods, four and five, the neighbor condition includes the wraparound edge. Natural modular arithmetic is legitimate because the period is positive.",
+      "clause": "floquet-matrix",
+      "conclusion": "Taking the determinant of this matrix implements the paper’s convention of subtracting the spectral parameter times the identity before taking the determinant.",
+      "definitions": "The diagonal entries are constant polynomials of the supplied potentials minus the spectral indeterminate. Cyclic neighbors have entry one and all other entries are zero, so the determinant is the prescribed shifted characteristic polynomial.",
+      "dependencies": "The matrix and the parameter-one reduction are in Section Two, page three. Equation Three fixes the determinant sign convention used by both the manuscript and Lean.",
+      "hypotheses": "The Floquet parameter is fixed at one according to Section Two, page three. For the admitted periods there are distinct cyclic neighbors and no adjacency ambiguity.",
+      "nonvacuity": "Both the specialized potential and the identically zero array define matrices over the same polynomial ring, with a well-defined finite determinant.",
+      "quantifiers": "For each period and each supplied array of potential values, the matrix is indexed by every ordered pair of sites in the same finite cycle.",
+      "scope_and_credit": "This is the cyclic one-dimensional Floquet matrix in Faust and coauthors’ original source, with no additional spectral condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent of the extracted coefficient is always nonnegative. At the last generator it is zero for even periods and one for odd periods.",
+      "clause": "spectral-ideal",
+      "conclusion": "The span of the generator family is the defining specialized ideal used for scheme multiplicity, retaining the full ideal with its possible nilpotent structure.",
+      "definitions": "The determinant at zero potential is subtracted from the determinant at the specialized potential. Each generator is the coefficient of spectral degree equal to the period minus twice its index, multiplied by the sign with exponent equal to the period plus the index.",
+      "dependencies": "Section Two defines the determinant difference. Section Four, pages eight and nine, proves the vanishing of alternate coefficients and defines the signed specialized generators.",
+      "hypotheses": "Section Four’s Corollary Four dot Five eliminates the complementary coefficients under reflection antisymmetry. The sign, range and coefficient indices are exactly those on page nine.",
+      "nonvacuity": "On evaluation at the origin, the specialized potential becomes zero and the entire difference polynomial vanishes. Every generator therefore lies in the coordinate maximal ideal.",
+      "quantifiers": "The generator family runs through every index from one through the floor of half the period. Lean uses a finite zero-based index and adds one.",
+      "scope_and_credit": "The ideal is the original specialized ideal of Faust and coauthors. Theorem Three dot Seven treats the unspecialized ideal and cannot supply this conjectured local equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent zero gives the zero quotient, but the threshold is existential and may be positive. At any sufficiently large exponent the origin factor is stable, with the other factors removed.",
+      "clause": "origin-multiplicity",
+      "conclusion": "By the Artinian decomposition into local factors, the coordinate ideal is nilpotent on the origin factor and the unit ideal on every other factor. Hence quotienting by sufficiently high powers retains exactly the origin factor, so the eventual complex dimension equality is equivalent to the conjectured origin multiplicity.",
+      "definitions": "The coordinate maximal ideal is generated by all the variables. Its image in the specialized quotient defines the origin. In that quotient the origin local factor is recovered by sufficiently high powers of the coordinate ideal.",
+      "dependencies": "Section Three, page seven, specifies scheme multiplicity for the defining ideal. Corollary Four dot Seven on page nine ensures zero-dimensionality. The standard Artinian local-factor decomposition identifies the stabilized quotient with the localization.",
+      "hypotheses": "The defining ideal is contained in the coordinate maximal ideal because the zero evaluation kills all generators. Corollary Four dot Seven gives a zero-dimensional finite complex algebra.",
+      "nonvacuity": "For a positive exponent the combined ideal remains contained in the coordinate maximal ideal. Moreover each finite power of the coordinate ideal has a finite-dimensional complex quotient by monomials of bounded total degree, so finrank here measures actual finite dimension.",
+      "quantifiers": "The period is universally quantified first. A threshold is allowed to depend on the period, and every natural exponent at least that threshold must give the claimed dimension.",
+      "scope_and_credit": "This is precisely the independent final sentence of Conjecture Three, page eleven. Table Two gives finite-period computations, while the archived odd-period refutation uses a different, nonzero point and leaves this equality open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two parities use the same origin coordinate ideal relative to their respective variable counts. The greater-than-six restriction applies to the other even nonzero-singular-point clause only.",
+      "clause": "scheme-and-period-assumptions",
+      "conclusion": "The finite local algebra at the zero potential has the asserted dimension, represented equivalently by the stabilized quotients in the target.",
+      "definitions": "The quotient uses the span of the actual spectral polynomials and powers of the coordinate ideal. This retains thickening at zero and measures the length of its local algebra as a complex vector space.",
+      "dependencies": "The paper’s Section Three multiplicity convention and Section Four Corollary Four dot Seven fix the scheme and finite dimensionality. Stabilization is a standard finite-algebra fact.",
+      "hypotheses": "The source’s zero-dimensionality of the specialized scheme is an established consequence of its Gröbner basis and does not require adding a conditional assumption to the conjecture.",
+      "nonvacuity": "The origin is an actual point of the scheme for every admitted period and has a residue field equal to the complex numbers, so the local length is a meaningful positive integer.",
+      "quantifiers": "All admitted prescribed periods are covered even if a coordinate assignment happens to have a smaller least period. The target has no additional least-period guard.",
+      "scope_and_credit": "The paper proposes this uniform equality in its own right in Conjecture Three. No proof of a nonzero singular point is being credited as a solution of the origin question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8bf367f03b8862c9d0754f2c7b6b76ddc4cc72751e49780d28b1706ae55eb18b",
+  "repository": "lean4human/L4H-20261211-132639-2C0D-FaustSpectralInvariantsOriginMultiplicity",
+  "reviewer_operation": "site-review-y2sxXtgxoh9DcPbly8KFewk1HDXO0X6mJXUhaqBYZn4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the whole independent origin-multiplicity sentence of Conjecture Three in the context of Conjecture One, with both parity specializations, the exact Floquet matrix and coefficient ideal, and the defining-scheme multiplicity convention. Corollary Four dot Seven gives a finite complex algebra, so the eventual dimensions of the coordinate-power quotients equal the dimension of its origin localization. The odd nonzero-point regularity clause, even nonzero-singular-point orbit clause and other conjectures have separate conclusions. All six manuscript clauses are anchored to continuous frozen Lean fragments and audited for their quantifiers, domains, boundary cases, dependencies and authorship.",
+  "source_digest": "f61cc21cfc8b55e349338595645638944861fe8a5d743a28f5db21dd480590da",
+  "target_id": "proposition"
+}

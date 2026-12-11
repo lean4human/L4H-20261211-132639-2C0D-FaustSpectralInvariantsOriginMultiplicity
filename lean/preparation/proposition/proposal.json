@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $q>3$, put $m=\\lfloor q/2\\rfloor$ and $R=\\mathbb C[u_1,\\ldots,u_m]$.",
+      "id": "period-and-domain",
+      "lean_fragment": "∀ q : ℕ, 3 < q →\n    let m := q / 2\n    let R := MvPolynomial (Fin m) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take the reflection-antisymmetric potential $U$ on the $q$-cycle to be\n$$\nU=\\begin{cases}\n(u_1,\\ldots,u_m,-u_m,\\ldots,-u_1), & q=2m,\\\\\n(u_1,\\ldots,u_m,0,-u_m,\\ldots,-u_1), & q=2m+1.\n\\end{cases}\n$$",
+      "id": "antisymmetric-potential",
+      "lean_fragment": "let potential : Fin q → R := fun i =>\n      if h : i.val < m then\n        MvPolynomial.X ⟨i.val, h⟩\n      else if hRev : q - 1 - i.val < m then\n        -MvPolynomial.X ⟨q - 1 - i.val, hRev⟩\n      else\n        0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L_U$ be the Floquet matrix at parameter one. Its diagonal is $U$, its entries between cyclically adjacent sites are one, and its remaining entries are zero. Let $L_0$ be the same matrix with zero potential, and let $\\mathrm{Id}_q$ be the identity matrix of size $q$.",
+      "id": "floquet-matrix",
+      "lean_fragment": "let characteristic : (Fin q → R) → Polynomial R := fun values =>\n      let shiftedMatrix : Matrix (Fin q) (Fin q) (Polynomial R) := fun i j =>\n        if i = j then\n          Polynomial.C (values i) - Polynomial.X\n        else if (i.val + 1) % q = j.val ∨ (j.val + 1) % q = i.val then\n          1\n        else\n          0\n      shiftedMatrix.det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\n\\zeta_U(\\lambda)=\\det(L_U-\\lambda\\mathrm{Id}_q)-\\det(L_0-\\lambda\\mathrm{Id}_q),\\qquad\np'_k=(-1)^{q+k}[\\lambda^{q-2k}]\\zeta_U(\\lambda)\\quad(1\\le k\\le m),\n$$\nwhere brackets extract the indicated coefficient. Let $I'=(p'_1,\\ldots,p'_m)\\subset R$,",
+      "id": "spectral-ideal",
+      "lean_fragment": "let zeta := characteristic potential - characteristic (fun _ => 0)\n    let generators : Fin m → R := fun i =>\n      let k := i.val + 1\n      (-1 : R) ^ (q + k) * zeta.coeff (q - 2 * k)\n    let spectralIdeal : Ideal R := Ideal.span (Set.range generators)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and let $\\overline{\\mathfrak m}$ be the image of $(u_1,\\ldots,u_m)$ in $R/I'$. The origin multiplicity conjecture asserts that for every such $q$,\n$$\n\\dim_{\\mathbb C}\\!\\left((R/I')_{\\overline{\\mathfrak m}}\\right)=2^{\\lfloor q/2\\rfloor}.\n$$",
+      "id": "origin-multiplicity",
+      "lean_fragment": "let coordinatePolynomials : Fin m → R := fun i => MvPolynomial.X i\n    let originIdeal : Ideal R := Ideal.span (Set.range coordinatePolynomials)\n    ∃ threshold : ℕ, ∀ exponent : ℕ, threshold ≤ exponent →\n      Module.finrank ℂ (Ideal.Quotient (spectralIdeal ⊔ originIdeal ^ exponent)) = 2 ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The period $q$ is a prescribed period and may be a multiple of the least period. The scheme is defined by the ideal $I'$ itself. Corollary Four dot Seven gives dimension zero, so the local algebra at the origin is finite-dimensional and its complex vector-space dimension is the scheme multiplicity.",
+      "id": "scheme-and-period-assumptions",
+      "lean_fragment": "let spectralIdeal : Ideal R := Ideal.span (Set.range generators)\n    let coordinatePolynomials : Fin m → R := fun i => MvPolynomial.X i\n    let originIdeal : Ideal R := Ideal.span (Set.range coordinatePolynomials)\n    ∃ threshold : ℕ, ∀ exponent : ℕ, threshold ≤ exponent →\n      Module.finrank ℂ (Ideal.Quotient (spectralIdeal ⊔ originIdeal ^ exponent)) = 2 ^ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4770b8a89115654a29bff3d11296155159e6c43e",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for the exact length of the origin local algebra for every prescribed period greater than three, with the expected value given by two raised to the floor of half the period. It encodes this equality using the eventual dimension of finite quotients by powers of the coordinate ideal.",
+      "credit": "Matthew Faust, Leo Friedman, Gavin O’Malley, Rolando Ramos and Aaryan Sharma proposed this equality in the final sentence of Conjecture Three of their February 2026 preprint. Their Table Two records the finite-period origin calculations. The archived refutation of odd-period regularity is a separate result.",
+      "motivation": "The multiplicity of the zero potential measures the nonreduced local structure of the antisymmetric spectral-invariant scheme. A uniform power-of-two formula would explain the values obtained by symbolic tangent-cone computations for small periods.",
+      "statement": "For each integer $q>3$, put $m=\\lfloor q/2\\rfloor$ and $R=\\mathbb C[u_1,\\ldots,u_m]$. Take the reflection-antisymmetric potential $U$ on the $q$-cycle to be\n$$\nU=\\begin{cases}\n(u_1,\\ldots,u_m,-u_m,\\ldots,-u_1), & q=2m,\\\\\n(u_1,\\ldots,u_m,0,-u_m,\\ldots,-u_1), & q=2m+1.\n\\end{cases}\n$$\nLet $L_U$ be the Floquet matrix at parameter one. Its diagonal is $U$, its entries between cyclically adjacent sites are one, and its remaining entries are zero. Let $L_0$ be the same matrix with zero potential, and let $\\mathrm{Id}_q$ be the identity matrix of size $q$. Define\n$$\n\\zeta_U(\\lambda)=\\det(L_U-\\lambda\\mathrm{Id}_q)-\\det(L_0-\\lambda\\mathrm{Id}_q),\\qquad\np'_k=(-1)^{q+k}[\\lambda^{q-2k}]\\zeta_U(\\lambda)\\quad(1\\le k\\le m),\n$$\nwhere brackets extract the indicated coefficient. Let $I'=(p'_1,\\ldots,p'_m)\\subset R$, and let $\\overline{\\mathfrak m}$ be the image of $(u_1,\\ldots,u_m)$ in $R/I'$. The origin multiplicity conjecture asserts that for every such $q$,\n$$\n\\dim_{\\mathbb C}\\!\\left((R/I')_{\\overline{\\mathfrak m}}\\right)=2^{\\lfloor q/2\\rfloor}.\n$$",
+      "title": "Origin Multiplicity for Antisymmetric Spectral Invariants"
+    },
+    "zh": {
+      "contribution": "冻结目标要求对每个大于三的指定周期求出原点局部代数的准确长度，预期值为以二为底、周期的一半向下取整为指数的幂。形式化以坐标理想的幂所定义的有限商代数的最终稳定维数表达这一等式。",
+      "credit": "Matthew Faust、Leo Friedman、Gavin O’Malley、Rolando Ramos 和 Aaryan Sharma 于二〇二六年二月的预印本猜想三末句提出本重数公式，原文表二给出了有限周期的原点符号计算。档案中奇周期非零点正则性的否证属于另一独立子问。",
+      "motivation": "零势处的重数刻画反对称谱不变量概形在原点的非约化局部结构。统一的二的幂公式可以解释作者通过切锥的符号计算获得的小周期数据。",
+      "statement": "对每个整数 $q>3$，令 $m=\\lfloor q/2\\rfloor$，$R=\\mathbb C[u_1,\\ldots,u_m]$。在 $q$ 个顶点组成的环上，取关于反射反对称的势 $U$ 为\n$$\nU=\\begin{cases}\n(u_1,\\ldots,u_m,-u_m,\\ldots,-u_1), & q=2m,\\\\\n(u_1,\\ldots,u_m,0,-u_m,\\ldots,-u_1), & q=2m+1.\n\\end{cases}\n$$\n令 $L_U$ 为 Floquet 参数取一时的矩阵，其对角线为 $U$，环上相邻顶点对应的矩阵元为一，其余矩阵元为零。令 $L_0$ 为零势对应的矩阵，$\\mathrm{Id}_q$ 为 $q$ 阶单位矩阵。定义\n$$\n\\zeta_U(\\lambda)=\\det(L_U-\\lambda\\mathrm{Id}_q)-\\det(L_0-\\lambda\\mathrm{Id}_q),\\qquad\np'_k=(-1)^{q+k}[\\lambda^{q-2k}]\\zeta_U(\\lambda)\\quad(1\\le k\\le m),\n$$\n其中方括号表示取相应幂次的系数。令 $I'=(p'_1,\\ldots,p'_m)\\subset R$，并令 $\\overline{\\mathfrak m}$ 为 $(u_1,\\ldots,u_m)$ 在 $R/I'$ 中的像。原点重数猜想断言，对上述每个 $q$，均有\n$$\n\\dim_{\\mathbb C}\\!\\left((R/I')_{\\overline{\\mathfrak m}}\\right)=2^{\\lfloor q/2\\rfloor}.\n$$",
+      "title": "反对称谱不变量概形的原点重数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-132639-2C0D-FaustSpectralInvariantsOriginMultiplicity",
+  "review_scope": {
+    "boundary_cases": "The parity branches handle periods four and five correctly. Period three, outside the contextual range, satisfies the equality by the single quadratic generator, as documented in the fixed dossier.",
+    "correspondence": {
+      "conclusion": "For each such period the complex vector-space length of the origin local algebra equals two to the floor of half that period.",
+      "correspondence": "Lean represents the polynomial variables by a finite index type, constructs precisely the characteristic difference and ideal, and expresses the local length by eventual dimensions of quotients by powers of the coordinate maximal ideal. The Artinian decomposition makes the two formulations equivalent.",
+      "definitions": "Sections Two through Four fix the cyclic Floquet determinant, complex reflection-antisymmetric specialization in both parities, signed even-offset spectral coefficients, their ideal, and multiplicity for the defining scheme.",
+      "hypotheses": "The prescribed period is an integer greater than three. Corollary Four dot Seven proves the specialized coordinate algebra is finite over the complex numbers. No least-period or nonzero-point assumption belongs to the origin assertion.",
+      "reviewer": "site-review-y2sxXtgxoh9DcPbly8KFewk1HDXO0X6mJXUhaqBYZn4",
+      "scope": "The final sentence is an independently testable conjecture clause across both parities and has its own original authorship. The odd nonzero-point regularity and even nonzero-singular-orbit clauses are separately registered or queued.",
+      "source_statement": "Section Five, page eleven, ends Conjecture Three with the assertion that the multiplicity at zero is two raised to the floor of half the period. The preceding sentence introduces it as a refinement of Conjecture One."
+    },
+    "dependencies": "Original paper Sections Two, Three, Four and Five, including Equation Three, Corollary Four dot Five and Corollary Four dot Seven. The local-factor correspondence uses the standard decomposition of a finite-dimensional commutative algebra. The Lean declaration only imports Mathlib.",
+    "domains": "Natural periods strictly greater than three represent the positive integer periods. The base field is the complex numbers and the number of independent polynomial variables is the floor of half the period.",
+    "nonvacuity": "All generators vanish at the zero assignment. The coordinate ideal is maximal, and for positive exponents its powers give finite-dimensional quotients with the origin still present.",
+    "preparer": "site-publication-4770b8a89115654a29bff3d11296155159e6c43e",
+    "reviewer": "site-review-y2sxXtgxoh9DcPbly8KFewk1HDXO0X6mJXUhaqBYZn4",
+    "source_sha256": "f61cc21cfc8b55e349338595645638944861fe8a5d743a28f5db21dd480590da",
+    "target_digest": "5cfbd7c64f250f4425dcaf0242ef38cc9b731f3514d8714fa2e06faa294030b0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Faust",
+      "Leo Friedman",
+      "Gavin O’Malley",
+      "Rolando Ramos",
+      "Aaryan Sharma"
+    ],
+    "locator": "Section Five, last sentence of Conjecture Three, page eleven",
+    "path": "README.md",
+    "prior_credit": "Faust, Friedman, O’Malley, Ramos, and Sharma proposed the formula in the last sentence of Conjecture Three. Their Table Two reports symbolic computations of the origin multiplicity for the periods displayed.",
+    "revision": "4770b8a89115654a29bff3d11296155159e6c43e",
+    "sha256": "f61cc21cfc8b55e349338595645638944861fe8a5d743a28f5db21dd480590da"
+  },
+  "source_digest": "f61cc21cfc8b55e349338595645638944861fe8a5d743a28f5db21dd480590da",
+  "sources": {
+    "README.md": {
+      "sha256": "f61cc21cfc8b55e349338595645638944861fe8a5d743a28f5db21dd480590da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 3 < q →\n    let m := q / 2\n    let R := MvPolynomial (Fin m) ℂ\n    let potential : Fin q → R := fun i =>\n      if h : i.val < m then\n        MvPolynomial.X ⟨i.val, h⟩\n      else if hRev : q - 1 - i.val < m then\n        -MvPolynomial.X ⟨q - 1 - i.val, hRev⟩\n      else\n        0\n    let characteristic : (Fin q → R) → Polynomial R := fun values =>\n      let shiftedMatrix : Matrix (Fin q) (Fin q) (Polynomial R) := fun i j =>\n        if i = j then\n          Polynomial.C (values i) - Polynomial.X\n        else if (i.val + 1) % q = j.val ∨ (j.val + 1) % q = i.val then\n          1\n        else\n          0\n      shiftedMatrix.det\n    let zeta := characteristic potential - characteristic (fun _ => 0)\n    let generators : Fin m → R := fun i =>\n      let k := i.val + 1\n      (-1 : R) ^ (q + k) * zeta.coeff (q - 2 * k)\n    let spectralIdeal : Ideal R := Ideal.span (Set.range generators)\n    let coordinatePolynomials : Fin m → R := fun i => MvPolynomial.X i\n    let originIdeal : Ideal R := Ideal.span (Set.range coordinatePolynomials)\n    ∃ threshold : ℕ, ∀ exponent : ℕ, threshold ≤ exponent →\n      Module.finrank ℂ (Ideal.Quotient (spectralIdeal ⊔ originIdeal ^ exponent)) = 2 ^ m\n",
+    "state": "preparing",
+    "target_digest": "5cfbd7c64f250f4425dcaf0242ef38cc9b731f3514d8714fa2e06faa294030b0"
+  },
+  "target_id": "proposition"
+}
