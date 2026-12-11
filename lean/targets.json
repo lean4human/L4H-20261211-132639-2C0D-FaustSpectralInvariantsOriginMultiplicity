@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-132639-2C0D-FaustSpectralInvariantsOriginMultiplicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $q>3$, put $m=\\lfloor q/2\\rfloor$ and $R=\\mathbb C[u_1,\\ldots,u_m]$. Take the reflection-antisymmetric potential $U$ on the $q$-cycle to be\n$$\nU=\\begin{cases}\n(u_1,\\ldots,u_m,-u_m,\\ldots,-u_1), & q=2m,\\\\\n(u_1,\\ldots,u_m,0,-u_m,\\ldots,-u_1), & q=2m+1.\n\\end{cases}\n$$\nLet $L_U$ be the Floquet matrix at parameter one. Its diagonal is $U$, its entries between cyclically adjacent sites are one, and its remaining entries are zero. Let $L_0$ be the same matrix with zero potential, and let $\\mathrm{Id}_q$ be the identity matrix of size $q$. Define\n$$\n\\zeta_U(\\lambda)=\\det(L_U-\\lambda\\mathrm{Id}_q)-\\det(L_0-\\lambda\\mathrm{Id}_q),\\qquad\np'_k=(-1)^{q+k}[\\lambda^{q-2k}]\\zeta_U(\\lambda)\\quad(1\\le k\\le m),\n$$\nwhere brackets extract the indicated coefficient. Let $I'=(p'_1,\\ldots,p'_m)\\subset R$, and let $\\overline{\\mathfrak m}$ be the image of $(u_1,\\ldots,u_m)$ in $R/I'$. The origin multiplicity conjecture asserts that for every such $q$,\n$$\n\\dim_{\\mathbb C}\\!\\left((R/I')_{\\overline{\\mathfrak m}}\\right)=2^{\\lfloor q/2\\rfloor}.\n$$",
+          "title": "Origin Multiplicity for Antisymmetric Spectral Invariants",
+          "value": "The formula determines the length of the local algebra of the antisymmetric spectral-invariant scheme at the zero potential for every period in scope."
+        },
+        "zh": {
+          "statement": "对每个整数 $q>3$，令 $m=\\lfloor q/2\\rfloor$，$R=\\mathbb C[u_1,\\ldots,u_m]$。在 $q$ 个顶点组成的环上，取关于反射反对称的势 $U$ 为\n$$\nU=\\begin{cases}\n(u_1,\\ldots,u_m,-u_m,\\ldots,-u_1), & q=2m,\\\\\n(u_1,\\ldots,u_m,0,-u_m,\\ldots,-u_1), & q=2m+1.\n\\end{cases}\n$$\n令 $L_U$ 为 Floquet 参数取一时的矩阵，其对角线为 $U$，环上相邻顶点对应的矩阵元为一，其余矩阵元为零。令 $L_0$ 为零势对应的矩阵，$\\mathrm{Id}_q$ 为 $q$ 阶单位矩阵。定义\n$$\n\\zeta_U(\\lambda)=\\det(L_U-\\lambda\\mathrm{Id}_q)-\\det(L_0-\\lambda\\mathrm{Id}_q),\\qquad\np'_k=(-1)^{q+k}[\\lambda^{q-2k}]\\zeta_U(\\lambda)\\quad(1\\le k\\le m),\n$$\n其中方括号表示取相应幂次的系数。令 $I'=(p'_1,\\ldots,p'_m)\\subset R$，并令 $\\overline{\\mathfrak m}$ 为 $(u_1,\\ldots,u_m)$ 在 $R/I'$ 中的像。原点重数猜想断言，对上述每个 $q$，均有\n$$\n\\dim_{\\mathbb C}\\!\\left((R/I')_{\\overline{\\mathfrak m}}\\right)=2^{\\lfloor q/2\\rfloor}.\n$$",
+          "title": "反对称谱不变量概形的原点重数",
+          "value": "该公式确定所述各周期的反对称谱不变量概形在零势处的局部代数长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew Faust",
+          "Leo Friedman",
+          "Gavin O’Malley",
+          "Rolando Ramos",
+          "Aaryan Sharma"
+        ],
+        "locator": "Section Five, last sentence of Conjecture Three, page eleven",
+        "path": "README.md",
+        "prior_credit": "Faust, Friedman, O’Malley, Ramos, and Sharma proposed the formula in the last sentence of Conjecture Three. Their Table Two reports symbolic computations of the origin multiplicity for the periods displayed.",
+        "revision": "4770b8a89115654a29bff3d11296155159e6c43e",
+        "sha256": "f61cc21cfc8b55e349338595645638944861fe8a5d743a28f5db21dd480590da"
+      },
+      "state": "preparing",
+      "target_digest": "5cfbd7c64f250f4425dcaf0242ef38cc9b731f3514d8714fa2e06faa294030b0"
+    }
+  }
 }
