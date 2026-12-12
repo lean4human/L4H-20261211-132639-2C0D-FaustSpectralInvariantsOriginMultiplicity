@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound includes period four as the first even case and period five as the first odd case. The parity split is determined from the same floor.",
+      "clause": "period-and-domain",
+      "conclusion": "Each admissible period gives a separate equality for the length at the origin of its own specialized scheme.",
+      "definitions": "Natural division by two implements the floor operation, and multivariate polynomials on the resulting finite index set give one independent complex variable per index.",
+      "dependencies": "The period convention comes from Sections One and Two, the specialization from Section Four, and the conjecture range from Sections Four and Five.",
+      "hypotheses": "Conjecture One supplies the lower bound on the prescribed period, inherited by the refinement in Conjecture Three.",
+      "nonvacuity": "Every admissible period has at least two coordinates and the coordinate assignment with all entries zero exists.",
+      "quantifiers": "The statement quantifies over every prescribed integer period greater than three. Such integers correspond bijectively to the natural numbers satisfying the strict Lean bound.",
+      "scope_and_credit": "The range covers both parities for the final sentence proposed by Faust, Friedman, O’Malley, Ramos and Sharma. The earlier parity clauses only govern nonzero point assertions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even periods use both halves without a center. At an odd center the reflected index equals the center and both variable branch conditions fail.",
+      "clause": "antisymmetric-potential",
+      "conclusion": "The site values appear in the precise order of the even and odd vectors on page eight, with reversal carrying the potential to its negative.",
+      "definitions": "The first half supplies the variables and the reflection index selects the matching negative variable in the second half. An odd cycle has one unpaired center assigned zero.",
+      "dependencies": "Section Four on page eight gives the reflection index in one based coordinates. The Lean index starts from zero.",
+      "hypotheses": "Reflection antisymmetry is imposed by construction. Arbitrary values of the independent variables give complex potentials with exactly that reflection condition.",
+      "nonvacuity": "The variable assignments parametrize the entire specialized subspace and include the zero potential for both even and odd periods.",
+      "quantifiers": "The Lean definition assigns a polynomial potential at each site of the finite cycle for each admitted period.",
+      "scope_and_credit": "The specialization is the reflection choice used by the original authors. It is the one shared by all clauses of Conjecture Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The modular condition includes the edge from the final site to the initial site in both parities, as required by the Floquet corner entries.",
+      "clause": "floquet-matrix",
+      "conclusion": "The determinant in Lean is the shifted determinant of Equation Three with the same sign convention for the spectral variable.",
+      "definitions": "The diagonal contains the assigned constant polynomial minus the spectral indeterminate. The two cyclic neighbors have off diagonal entry one, and all other entries are zero.",
+      "dependencies": "Page three defines the Floquet matrix and its parameter one convention. Equation Three specifies the diagonal shift before taking the determinant.",
+      "hypotheses": "At Floquet parameter one both wraparound factors equal one. The period bound ensures the cyclic neighbors are distinct and off diagonal.",
+      "nonvacuity": "The matrix is square over the polynomial ring, and supplying zero at every site gives the second determinant in the same ring.",
+      "quantifiers": "For each admitted period the matrix is defined for every ordered pair of sites, both with the symbolic potential and with the zero potential.",
+      "scope_and_credit": "This is the one dimensional Floquet matrix used to define the spectral invariants in the paper of Faust and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extracted degrees are nonnegative by the index bound. The last extraction has degree zero in even periods and degree one in odd periods.",
+      "clause": "spectral-ideal",
+      "conclusion": "The ideal span contains the prescribed signed generators and retains the nilpotent information needed to count multiplicity in the defining scheme.",
+      "definitions": "The determinant difference uses the specialized potential first and the zero potential second. The coefficient at the period minus twice the index is multiplied by the sign given by the period plus the index.",
+      "dependencies": "Page three defines the determinant difference. Pages eight and nine give the vanished alternate coefficients, the signed coefficients, and the specialized ideal.",
+      "hypotheses": "Corollary Four dot Five eliminates the complementary coefficients under reflection antisymmetry, so the specified family captures the specialized equations.",
+      "nonvacuity": "Each generator vanishes at the origin because the symbolic potential then becomes the zero potential and the two determinants coincide.",
+      "quantifiers": "The generators run from index one through the floor of half the period. Adding one to the finite zero based index gives precisely that range.",
+      "scope_and_credit": "The authors use the specialized ideal for Conjecture Three. The earlier result for the unspecialized ideal concerns a distinct scheme.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The image ideal is nilpotent in the origin local factor and generates the unit ideal in every other local factor. Increasing the threshold to a positive value covers the whole stable range.",
+      "clause": "origin-multiplicity",
+      "conclusion": "At sufficiently large exponents the quotient is the origin local algebra. Its complex dimension must equal two raised to the floor of half the prescribed period.",
+      "definitions": "The coordinate ideal is generated by the variables. Quotienting by its powered ideal plus the spectral ideal gives the quotient of the specialized algebra by the corresponding power of the image ideal.",
+      "dependencies": "Corollary Four dot Seven and the Artinian local factor decomposition justify stabilization. The replacement uses the Mathlib quotient notation naming the ring in the final dimension expression.",
+      "hypotheses": "The image coordinate ideal is maximal since evaluation at zero kills the spectral ideal. The specialized complex algebra is finite by Corollary Four dot Seven and finite generation.",
+      "nonvacuity": "Evaluation at the origin gives a complex residue field, and the local algebra contains this residue as a quotient. All positive coordinate power quotients are finite dimensional.",
+      "quantifiers": "For every admitted period there exists a threshold that may depend on that period. Every natural exponent at least that threshold must give the stated dimension.",
+      "scope_and_credit": "The exact equality at zero is the authors’ final sentence of Conjecture Three. Table Two lists finite period computations, while the archived odd refutation addresses nonzero points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a fixed period with more than one local factor the coordinate power quotients remove the factors away from zero. The same argument applies when the origin is the only factor.",
+      "clause": "scheme-and-period-assumptions",
+      "conclusion": "For each period the stabilized complex dimension is precisely the dimension of the local algebra at zero used in the manuscript.",
+      "definitions": "The coordinate algebra is the quotient by the specified ideal. The local dimension counts the full scheme structure retained by its quotient algebra.",
+      "dependencies": "Section Three on page seven specifies multiplicity for the defining ideal, and Corollary Four dot Seven gives the specialized zero dimensionality and total degree.",
+      "hypotheses": "The paper defines a periodic function relative to a prescribed lattice and proves zero dimensionality of the specialized scheme. These facts justify the interpretation of the conclusion.",
+      "nonvacuity": "The origin remains in the specialized scheme since the defining equations all vanish there. Its image coordinate ideal has the complex numbers as residue field.",
+      "quantifiers": "The universal domain is the prescribed period. The target introduces neither a minimality condition on the period nor a separate quantifier over primitive potentials.",
+      "scope_and_credit": "The authors’ full scheme convention applies to their origin assertion. The total degree is a global sum and the archived result concerns the distinct odd period regularity clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b4abb85d3ce02b036d452dc20b89857fb0c59c4dacb40da273630d2f99dfa2af",
+  "repository": "lean4human/L4H-20261211-132639-2C0D-FaustSpectralInvariantsOriginMultiplicity",
+  "reviewer_operation": "site-review-M9W3-JhZqh0dZk1l6LUu3V8zMtMUZ_L5UJWAA8rU6vw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of Conjecture Three poses the full origin equality independently of the two preceding claims about nonzero points. Conjecture One supplies the prescribed period range and Sections Two through Four supply the matrix, reflection specialization in each parity, signed coefficient ideal, and defining scheme multiplicity. The frozen manuscript retains these data and gives the equality as a local complex dimension. Corollary Four dot Seven makes the specialized complex algebra finite, so the coordinate power quotients in Lean stabilize to the origin local factor. All six clauses link continuous manuscript and Lean excerpts and account for the period, specialization, matrix, coefficient ideal, local dimension, and scheme assumptions.",
+  "source_digest": "71b0cea65a678744d23322c43c73b23c96ad47be1cbfd3b0a1b3fd43c9462456",
+  "target_id": "proposition"
+}
