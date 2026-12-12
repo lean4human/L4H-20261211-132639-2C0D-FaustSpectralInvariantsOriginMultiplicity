@@ -35,11 +35,11 @@
         "locator": "Section Five, last sentence of Conjecture Three, page eleven",
         "path": "README.md",
         "prior_credit": "Faust, Friedman, O’Malley, Ramos, and Sharma proposed the formula in the last sentence of Conjecture Three. Their Table Two reports symbolic computations of the origin multiplicity for the periods displayed.",
-        "revision": "4770b8a89115654a29bff3d11296155159e6c43e",
-        "sha256": "f61cc21cfc8b55e349338595645638944861fe8a5d743a28f5db21dd480590da"
+        "revision": "22d210bcbfaf1e71ad3f1dde0f3de3d7f93658f4",
+        "sha256": "71b0cea65a678744d23322c43c73b23c96ad47be1cbfd3b0a1b3fd43c9462456"
       },
       "state": "preparing",
-      "target_digest": "5cfbd7c64f250f4425dcaf0242ef38cc9b731f3514d8714fa2e06faa294030b0"
+      "target_digest": "864ebbe6d66b8e684c74bd9b71187d6f3ed1c9d13af4b20bb2441e0b508b1d44"
     }
   }
 }
