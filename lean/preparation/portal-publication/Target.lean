@@ -28,4 +28,4 @@ def wishpool_target_prop : Prop :=
     let coordinatePolynomials : Fin m → R := fun i => MvPolynomial.X i
     let originIdeal : Ideal R := Ideal.span (Set.range coordinatePolynomials)
     ∃ threshold : ℕ, ∀ exponent : ℕ, threshold ≤ exponent →
-      Module.finrank ℂ (Ideal.Quotient (spectralIdeal ⊔ originIdeal ^ exponent)) = 2 ^ m
+      Module.finrank ℂ (R ⧸ (spectralIdeal ⊔ originIdeal ^ exponent)) = 2 ^ m
